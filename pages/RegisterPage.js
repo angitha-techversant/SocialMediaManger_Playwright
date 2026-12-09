@@ -1,14 +1,14 @@
 export class RegisterPage {
     constructor(page) {
         this.page = page;
-
+        
        this.registerLink = page.getByText('Register', {
     exact: true
 });
-        this.nameInput = page.getByPlaceholder("Your name", { exact: true })
-        this.emailInput = page.getByPlaceholder("you@company.com", { exact: true })
-        this.passwordInput = page.locator('input[name="password"]');
-        this.confirmPasswordInput = page.locator('input[name="confirmPassword"]');
+        this.nameInput =page.getByPlaceholder("Jane Doe", { exact: true })
+        this.emailInput = page.getByPlaceholder("Enter your email", { exact: true })
+        this.passwordInput = page.getByPlaceholder("Create a password", { exact: true })
+        this.confirmPasswordInput = page.getByPlaceholder("Re-enter your password", { exact: true })
         this.createAccountButton = page.getByRole('button', { name: /Create Account/i });
     }
 
