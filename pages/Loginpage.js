@@ -48,6 +48,10 @@ class LoginPage {
         await expect(this.page).not.toHaveURL(/\/login(?:$|[?#])/);
     }
 
+    async verifyPageTitle(titlePattern) {
+        await expect(this.page).toHaveTitle(titlePattern);
+    }
+
     async verifyErrorMessage() {
         await expect(
             this.page.getByText('Invalid email or password', {

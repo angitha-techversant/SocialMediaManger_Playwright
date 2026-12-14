@@ -1,12 +1,11 @@
 // @ts-check
-import { test, expect } from '@playwright/test';
+import { test } from '@playwright/test';
+import LoginPage from '../pages/Loginpage.js';
 
 test('has title', async ({ page }) => {
-  await page.goto('https://socialmedia.demoserver.work/login');
-
-  // Expect a title "to contain" a substring.
-  await expect(page).toHaveTitle(/Social Media/);
-   await page.waitForTimeout(15000);
+  const loginPage = new LoginPage(page);
+  await loginPage.navigateToLogin();
+  await loginPage.verifyPageTitle(/Social Media/);
 });
 
 
